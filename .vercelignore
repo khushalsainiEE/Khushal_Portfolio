@@ -1,0 +1,6 @@
+# Files that stay in GitHub but are NOT published on the live website
+VERSION_HISTORY.md
+README.md
+scripts/
+.gitignore
+.vercelignore
