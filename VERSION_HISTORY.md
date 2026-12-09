@@ -4,6 +4,11 @@ Changelog for the Khushal Saini portfolio site. Git commit messages should mirro
 
 ---
 
+## v1.7.1 — 2026-12-09 · fresh figures for everyone, QR code, fuller results
+- Images and the poster PDF now load with a version tag (`ASSET_V` in content.js), so browsers that cached the old figures for 30 days get the new ones straight away
+- Poster: the Fulton Forge QR code from the expo poster is back in the top-right corner (image and PDF)
+- Diode write-up checked line by line against the final poster: fuller results (each fc step, series resistance), the motivation gap, JFOM formula, Fig. 1 caption, a 5-point conclusion and a references list with DOI links
+
 ## v1.7.0 — 2026-12-08 · final diode results, T-gate MESFET, capstone
 - AlN Schottky diode research marked completed (Feb — Dec 2026) and updated from the final FURI poster: 0.42 → 262 GHz forward cutoff, ~1.0 THz zero-bias, ≥ 40 V breakdown, ~3× fc × breakdown; new V25c device (100 nm AlN, 50 nm grade, 2 µm n⁺ AlGaN), new results figures, benchmark, conclusion, poster image and PDF
 - New upcoming research: AlN T-gate MESFETs (Jan — May 2027) with question, hypothesis, three-phase plan, a concept cross-section and a cover image

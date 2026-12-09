@@ -4,6 +4,11 @@
    Images: give the path without the extension; .webp and .jpg are used.
    ============================================================ */
 
+/* Bump this whenever an image or PDF is replaced under the same file name.
+   The site tells browsers to keep assets for 30 days, so a new ?v= makes
+   every visitor download the new copy. */
+export const ASSET_V = '1.7.1';
+
 export const PROFILE = {
   first: 'Khushal',
   last: 'Saini',
@@ -139,10 +144,11 @@ export const RESEARCH = [
       {
         h: 'Why ultrawide bandgap',
         fig: 'assets/research/fig-uwbg-bandgap',
-        figCaption: 'Breakdown field vs bandgap. AlN sits at the top of the curve.',
+        figCaption: 'Breakdown field vs bandgap (dashed line: F_BR ∝ E_G^2.5). AlN sits at the top of the curve.',
         points: [
           'UWBG materials have higher breakdown fields and lower leakage than Si, GaAs or GaN.',
-          'AlN has roughly 5× GaN’s Johnson figure of merit (JFOM = V_BR × f_T), the measure that trades speed against voltage.',
+          'AlN: a 6.2 eV bandgap, a 12–15 MV/cm critical field and about 5× GaN’s Johnson figure of merit (JFOM = V_BR × f_T = F_BR·v_sat / 2π), the measure that trades speed against voltage.',
+          'The gap: AlN Schottky diodes so far are built for power switching. The lab’s device reaches only 0.42 GHz.',
         ],
       },
       {
@@ -161,7 +167,7 @@ export const RESEARCH = [
         figCaption: 'V25c cross-section and top view: 1.5 µm circular Ni/Au anode, ring cathode, 4.5 µm mesa, 2 µm gap. Not to scale.',
         points: [
           'A fully depleted 100 nm AlN layer acts as the capacitor’s dielectric, so the junction capacitance is about 1.6 fF.',
-          'A smooth 50 nm graded layer: its polarization charge supplies electrons where the Si dopants ionize poorly.',
+          'A smooth 50 nm graded layer: its polarization charge supplies electrons where the Si dopants ionize poorly [2].',
           'A 2 µm n⁺ Al₀.₇₈Ga₀.₂₂N layer carries current sideways to a ring cathode.',
         ],
       },
@@ -172,10 +178,9 @@ export const RESEARCH = [
         fig2: 'assets/research/fig-grade-rs',
         fig2Caption: '(a) Series resistance vs graded-layer thickness; without polarization charge it would be 297 Ω. (b) With the grade reversed, current at 10 V stays blocked until the Si doping outweighs the polarization charge.',
         points: [
-          'Zero-bias cutoff of 0.97 THz, about 1.6× the published GaN Schottky diode.',
-          'No breakdown seen down to 40 V, about 2× the GaN diode.',
-          'Key finding: at small anodes the graded layer limits series resistance, and its polarization charge cuts it by ~42%.',
-          'Fallback: a 2 µm anode still keeps ~89% of the forward cutoff frequency.',
+          'Forward cutoff frequency: 0.42 GHz for the lab’s diode, 209 GHz for our earlier V17a design, 238 GHz for the new stack with a 100 nm grade and 262 GHz for V25c with a 50 nm grade.',
+          'Series resistance of the final V25c is 147 Ω. Without the grade’s polarization charge, a 100 nm grade would sit at 297 Ω instead of 174 Ω.',
+          'Zero-bias cutoff of 0.97 THz, about 1.6× the published GaN Schottky diode [1], and no breakdown seen down to 40 V, about 2× the GaN diode.',
         ],
       },
     ],
@@ -198,7 +203,18 @@ export const RESEARCH = [
       note: 'Zero-bias fc and breakdown of RF diodes from [1] (Micromachines 13, 1172, 2022). This work is simulated and intrinsic; pads and transit time will lower a measured fc.',
     },
     nextTitle: 'Conclusion',
-    next: 'This project wrapped in December 2026. It shows that a thin, fully depleted AlN layer and a 1.5 µm anode can reach ~1 THz at 0 V, with about 3× the fc × breakdown of published GaN and GaAs RF diodes. The next step for this device is to grow the new stack, then fabricate and measure it. My own next step is taking AlN to transistors: T-gate MESFETs.',
+    next: 'This project wrapped in December 2026.',
+    nextPoints: [
+      'Feasibility: a thin, fully depleted AlN layer and a 1.5 µm anode reach ~1 THz at 0 V.',
+      'Benchmark: about 3× the fc × breakdown of published GaN and GaAs RF diodes.',
+      'Key finding: at small anodes the grade limits series resistance; polarization charge cuts it ~42%.',
+      'Fallback: a 2 µm anode keeps ~89% of the forward cutoff frequency.',
+      'Future work: grow the new stack, then fabricate and measure it. My own next step is taking AlN to transistors with T-gate MESFETs.',
+    ],
+    refs: [
+      { text: '“120 GHz Frequency-Doubler Module Based on GaN Schottky Barrier Diode,” Micromachines 13, 1172, 2022.', url: 'https://doi.org/10.3390/mi13081172' },
+      { text: 'C. E. Quiñones et al., Appl. Phys. Express 17, 101002, 2024.', url: 'https://doi.org/10.35848/1882-0786/ad81c9' },
+    ],
     thanks: 'Thanks to Dr. Houqiang Fu and PhD mentor Bingcheng Da for mentorship and measured device data, and to ASU Research Computing (Sol), Silvaco and FURI.',
     poster: 'assets/research/furi-poster',
     pdf: 'assets/research/saini-furi-poster.pdf',

@@ -1,7 +1,7 @@
 /* ============================================================
    MAIN — research side, the flip, menu, sheets, terminal.
    ============================================================ */
-import { PROFILE, RESEARCH, PROJECTS, EXPERIENCE } from './content.js';
+import { PROFILE, RESEARCH, PROJECTS, EXPERIENCE, ASSET_V } from './content.js';
 import { Sound } from './sound.js';
 import { Cursor } from './cursor.js';
 import { initFilm } from './film.js';
@@ -10,7 +10,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 // <picture> with webp + jpg fallback; path is given without extension
-const pic = (path, alt, attrs = '') => `<picture><source srcset="${path}.webp" type="image/webp"><img src="${path}.jpg" alt="${String(alt).replace(/"/g, '&quot;')}" loading="lazy" ${attrs}></picture>`;
+const pic = (path, alt, attrs = '') => `<picture><source srcset="${path}.webp?v=${ASSET_V}" type="image/webp"><img src="${path}.jpg?v=${ASSET_V}" alt="${String(alt).replace(/"/g, '&quot;')}" loading="lazy" ${attrs}></picture>`;
 // brand marks for the social links (single-colour, inherit the text colour)
 const ICONS = {
   LinkedIn: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4V9.5z"/></svg>',
@@ -395,12 +395,17 @@ function openResearch(id) {
     <section class="rs-sec" ${D()}>
       <h3 class="rs-h">${esc(p.nextTitle || 'Next')}</h3>
       <p class="rs-summary">${esc(p.next)}</p>
+      ${p.nextPoints ? `<ul class="rs-points rs-points--wide">${p.nextPoints.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
       ${p.poster ? '' : `<p class="rs-note">${esc(p.thanks)}</p>`}
     </section>
+    ${p.refs ? `<section class="rs-sec" ${D()}>
+      <h3 class="rs-h">References</h3>
+      <ol class="rs-refs">${p.refs.map((r) => `<li>${esc(r.text)} <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url.replace('https://doi.org/', 'doi:'))} ↗</a></li>`).join('')}</ol>
+    </section>` : ''}
     ${p.poster ? `<section class="rs-sec" ${D()}>
       <h3 class="rs-h">Poster</h3>
-      <a class="rs-poster" href="${esc(p.pdf)}" target="_blank" rel="noopener" aria-label="Open the full poster PDF">${pic(p.poster, p.title + ' research poster')}</a>
-      <div class="rs-links"><a class="pill" href="${esc(p.pdf)}" target="_blank" rel="noopener">open poster PDF ↗</a>${p.expo ? `<a class="pill pill--line" href="${esc(p.expo.url)}" target="_blank" rel="noopener">${esc(p.expo.label)} ↗</a>` : ''}</div>
+      <a class="rs-poster" href="${esc(p.pdf)}?v=${ASSET_V}" target="_blank" rel="noopener" aria-label="Open the full poster PDF">${pic(p.poster, p.title + ' research poster')}</a>
+      <div class="rs-links"><a class="pill" href="${esc(p.pdf)}?v=${ASSET_V}" target="_blank" rel="noopener">open poster PDF ↗</a>${p.expo ? `<a class="pill pill--line" href="${esc(p.expo.url)}" target="_blank" rel="noopener">${esc(p.expo.label)} ↗</a>` : ''}</div>
       <p class="rs-note">${esc(p.thanks)}</p>
     </section>` : ''}
   `;
