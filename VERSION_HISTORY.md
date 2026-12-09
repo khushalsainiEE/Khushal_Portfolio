@@ -4,6 +4,14 @@ Changelog for the Khushal Saini portfolio site. Git commit messages should mirro
 
 ---
 
+## v1.7.0 — 2026-12-08 · final diode results, T-gate MESFET, capstone
+- AlN Schottky diode research marked completed (Feb — Dec 2026) and updated from the final FURI poster: 0.42 → 262 GHz forward cutoff, ~1.0 THz zero-bias, ≥ 40 V breakdown, ~3× fc × breakdown; new V25c device (100 nm AlN, 50 nm grade, 2 µm n⁺ AlGaN), new results figures, benchmark, conclusion, poster image and PDF
+- New upcoming research: AlN T-gate MESFETs (Jan — May 2027) with question, hypothesis, three-phase plan, a concept cross-section and a cover image
+- Research rows show a status line (completed / up next)
+- New project: Lin-Log Amplifier (ECE Senior Design capstone), shown as a wide card
+- Experience: Fu Research Group note updated, Anuraj Automation internship added
+- About: bio, statement and facts updated (GPA, Dean's List, publication, KiCad, test bench)
+
 ## v1.6.0 — 2026-11-22 · native scrolling, VHS only
 - Research side scrolls natively: the page moves exactly with the wheel / trackpad, no glide or momentum afterwards (nav links still glide to their section)
 - Film side is now just the VHS view: the spiral, the list view, the spiral • list • vhs switcher and the showreel badge are gone (the showreel was the same video as the Team DevLabs tape)

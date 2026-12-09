@@ -135,6 +135,7 @@ $('#researchItems').innerHTML = RESEARCH.map((p, i) => `
     </figure>
     <div class="r-body">
       <div class="r-title"><span class="num">(${String(i + 1).padStart(2, '0')})</span><h3><span class="chip">${esc(p.short)}</span></h3></div>
+      ${p.status ? `<p class="r-status${p.upcoming ? ' is-next' : ''}"><i></i>${esc(p.status)}</p>` : ''}
       <div class="r-tags">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
       <p class="r-question">${esc(p.question)}</p>
       ${p.stats ? `<dl class="r-stats">${p.stats.map((st) => `<div><dt>${esc(st.label)}</dt><dd>${esc(st.value)}</dd></div>`).join('')}</dl>` : ''}
@@ -146,7 +147,7 @@ $$('#researchItems [data-open], #researchItems .r-media').forEach((el) => el.add
 
 // project cards
 $('#projectItems').innerHTML = PROJECTS.map((p) => `
-  <article class="p-card reveal" data-pid="${p.id}">
+  <article class="p-card reveal${p.wide ? ' p-card--wide' : ''}" data-pid="${p.id}">
     <div class="p-top"><span class="mono-sm">${esc(p.year)}</span><span class="mono-sm">${esc(p.event)}</span></div>
     <h3 class="p-title">${esc(p.title)}</h3>
     <p class="p-sub">${esc(p.subtitle)}</p>
@@ -350,10 +351,11 @@ function openResearch(id) {
   const sec = (x) => `
     <section class="rs-sec" ${D()}>
       <h3 class="rs-h">${esc(x.h)}</h3>
+      ${x.cols ? `<div class="rs-cols">${x.cols.map((c) => `<div><h4>${esc(c.k)}</h4><h5>${esc(c.h)}</h5><ul class="rs-points">${c.points.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}</div>` : `
       <div class="rs-sec-grid${x.fig ? '' : ' no-fig'}">
         <ul class="rs-points">${x.points.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
         ${x.fig ? `<figure class="rs-fig">${pic(x.fig, x.figCaption)}<figcaption>${esc(x.figCaption)}</figcaption></figure>` : ''}
-      </div>
+      </div>`}
       ${x.fig2 ? `<figure class="rs-fig rs-fig--wide">${pic(x.fig2, x.fig2Caption)}<figcaption>${esc(x.fig2Caption)}</figcaption></figure>` : ''}
     </section>`;
   rbody.innerHTML = `
@@ -364,39 +366,43 @@ function openResearch(id) {
         <p class="rs-q-label mono-sm">Research question</p>
         <p class="rs-question">${esc(p.question)}</p>
         <p class="rs-summary">${esc(p.summary)}</p>
+        ${p.hypothesis ? `<p class="rs-q-label mono-sm">Hypothesis</p><p class="rs-summary">${esc(p.hypothesis)}</p>` : ''}
       </div>
       <figure class="rs-cover">${pic(p.cover, p.coverCaption)}<figcaption>${esc(p.coverCaption)}</figcaption></figure>
     </div>
+    ${p.statsTitle ? `<p class="rs-q-label mono-sm rs-stats-title" ${D()}>${esc(p.statsTitle)}</p>` : ''}
     <dl class="rs-stats" ${D()}>${p.stats.map((st) => `<div><dt>${esc(st.label)}</dt><dd>${esc(st.value)}</dd><p>${esc(st.note)}</p></div>`).join('')}</dl>
     <dl class="facts rs-meta" ${D()}>
+      ${p.status ? `<div><dt>Status</dt><dd>${esc(p.status)}</dd></div>` : ''}
       <div><dt>Group</dt><dd>${esc(p.lab)}</dd></div>
       <div><dt>Mentor</dt><dd>${esc(p.mentor)}</dd></div>
       <div><dt>Sponsor</dt><dd>${esc(p.sponsor)}</dd></div>
     </dl>
     ${p.sections.map(sec).join('')}
-    <section class="rs-sec" ${D()}>
+    ${p.fabrication ? `<section class="rs-sec" ${D()}>
       <h3 class="rs-h">Proposed fabrication</h3>
       <ol class="rs-steps">${p.fabrication.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>
       <p class="rs-note">${esc(p.fabricationNote)}</p>
-    </section>
-    <section class="rs-sec" ${D()}>
+    </section>` : ''}
+    ${p.benchmark ? `<section class="rs-sec" ${D()}>
       <h3 class="rs-h">Benchmark</h3>
       <div class="rs-table-wrap"><table class="rs-table">
         <thead><tr>${p.benchmark.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead>
         <tbody>${p.benchmark.rows.map((r, i) => `<tr${i === p.benchmark.rows.length - 1 ? ' class="is-me"' : ''}>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
       </table></div>
       <p class="rs-note">${esc(p.benchmark.note)}</p>
-    </section>
+    </section>` : ''}
     <section class="rs-sec" ${D()}>
-      <h3 class="rs-h">Next</h3>
+      <h3 class="rs-h">${esc(p.nextTitle || 'Next')}</h3>
       <p class="rs-summary">${esc(p.next)}</p>
+      ${p.poster ? '' : `<p class="rs-note">${esc(p.thanks)}</p>`}
     </section>
-    <section class="rs-sec" ${D()}>
+    ${p.poster ? `<section class="rs-sec" ${D()}>
       <h3 class="rs-h">Poster</h3>
       <a class="rs-poster" href="${esc(p.pdf)}" target="_blank" rel="noopener" aria-label="Open the full poster PDF">${pic(p.poster, p.title + ' research poster')}</a>
       <div class="rs-links"><a class="pill" href="${esc(p.pdf)}" target="_blank" rel="noopener">open poster PDF ↗</a>${p.expo ? `<a class="pill pill--line" href="${esc(p.expo.url)}" target="_blank" rel="noopener">${esc(p.expo.label)} ↗</a>` : ''}</div>
       <p class="rs-note">${esc(p.thanks)}</p>
-    </section>
+    </section>` : ''}
   `;
   showSheet();
 }
@@ -412,7 +418,8 @@ function openProject(id) {
     <p class="rs-question" ${D()}>${esc(p.subtitle)}</p>
     <dl class="facts rs-meta" ${D()}>
       <div><dt>Role</dt><dd>${esc(p.role)}</dd></div>
-      <div><dt>Event</dt><dd>${esc(p.event)}</dd></div>
+      <div><dt>${p.mentor ? 'Course' : 'Event'}</dt><dd>${esc(p.event)}</dd></div>
+      ${p.mentor ? `<div><dt>Mentor</dt><dd>${esc(p.mentor)}</dd></div>` : ''}
       <div><dt>Built with</dt><dd>${esc(p.tags.join(' · '))}</dd></div>
     </dl>
     <section class="rs-sec" ${D()}>

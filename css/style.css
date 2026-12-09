@@ -331,10 +331,19 @@ body.side-film .hint--slash kbd { background: #222; color: var(--snow); }
 @property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 @keyframes rot { to { --a: 360deg; } }
 .r-media .r-ph-note { position: absolute; left: 14px; bottom: 14px; }
-.r-body { padding-top: 4px; }
+.r-body { padding-top: 4px; min-width: 0; }
 .r-title { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
 .r-title h3 { font-family: var(--f-pixel); font-weight: 450; font-size: clamp(30px, 3.4vw, 54px); letter-spacing: -0.02em; line-height: 1; }
 .r-title h3 .chip { padding: 0.14em 0.32em 0.18em; }
+/* project status: completed / up next */
+.r-status { display: inline-flex; align-items: center; gap: 8px; margin: -8px 0 20px; font-family: var(--f-mono); font-size: 12px; color: var(--ink-3); }
+.r-status i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); }
+.r-status.is-next { color: var(--ink); }
+.r-status.is-next i { background: #2fbf71; box-shadow: 0 0 0 0 rgba(47, 191, 113, 0.5); animation: statusPing 2.2s ease-out infinite; }
+@keyframes statusPing { 70% { box-shadow: 0 0 0 7px rgba(47, 191, 113, 0); } 100% { box-shadow: 0 0 0 0 rgba(47, 191, 113, 0); } }
+.rs-stats-title { margin: 56px 0 12px; }
+.rs-stats-title + .rs-stats { margin-top: 0; }
+.rs-summary + .rs-q-label { margin-top: 26px; }
 .r-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 26px; }
 .r-summary { font-size: clamp(17px, 1.3vw, 20px); line-height: 1.5; color: var(--ink-2); max-width: 34em; margin-bottom: 30px; }
 .r-meta { font-family: var(--f-mono); font-size: 12px; color: var(--ink-3); margin-bottom: 28px; }
@@ -355,6 +364,8 @@ body.side-film .hint--slash kbd { background: #222; color: var(--snow); }
 .p-role { font-family: var(--f-mono); font-size: 12px; color: var(--ink-3); }
 .p-card .r-tags { margin-bottom: 4px; }
 .p-card .r-open { align-self: flex-start; margin-top: auto; }
+.p-card--wide { grid-column: 1 / -1; }
+.p-card--wide .p-sub { max-width: 40em; }
 .r-open { background: var(--ink); color: var(--paper); height: 40px; padding: 0 18px; }
 .r-open:hover { background: #3b2fd6; }
 .r-open .arrow { transition: transform 0.4s var(--ease-out); display: inline-block; }
@@ -485,6 +496,11 @@ body.side-film .hint--slash kbd { background: #222; color: var(--snow); }
 .rs-sec .rs-h { margin: 0 0 22px; }
 .rs-sec-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
 .rs-sec-grid.no-fig { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+.rs-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.rs-cols > div { background: var(--paper); padding: 22px 22px 24px; min-width: 0; }
+.rs-cols h4 { font-family: var(--f-mono); font-size: 11px; font-weight: 400; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+.rs-cols h5 { font-size: clamp(19px, 1.5vw, 23px); font-weight: 450; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 16px; }
+.rs-cols .rs-points li { font-size: 15px; }
 .rs-points li { position: relative; padding: 0 0 14px 22px; font-size: 17px; line-height: 1.5; color: var(--ink-2); }
 .rs-points li::before { content: ''; position: absolute; left: 2px; top: 0.62em; width: 8px; height: 8px; border-radius: 2px; background: var(--silicon); background-size: 300% 100%; }
 .rs-fig { margin: 0; background: #fff; border-radius: 10px; padding: 16px; border: 1px solid var(--line); }
@@ -898,7 +914,7 @@ body.side-film.has-cursor .pw, body.side-film.has-cursor .pw * { cursor: default
 @media (max-width: 900px) {
   :root { --hud-h: 64px; }
   .hud-center--research { display: none; }
-  .about, .r-item, .rs-grid, .fsheet-info, .rs-intro, .rs-sec-grid, .p-grid { grid-template-columns: 1fr; }
+  .about, .r-item, .rs-grid, .fsheet-info, .rs-intro, .rs-sec-grid, .p-grid, .rs-cols { grid-template-columns: 1fr; }
   .rs-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rs-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .r-media { aspect-ratio: 16 / 11; }
@@ -910,6 +926,7 @@ body.side-film.has-cursor .pw, body.side-film.has-cursor .pw * { cursor: default
 }
 @media (max-width: 560px) {
   .pill--flip .flip-label { display: none !important; }
+  .r-title h3 { font-size: 7.2vw; }
   .hero-corner--l { display: none; }
   .hero-chips { font-size: 11vw; }
 }

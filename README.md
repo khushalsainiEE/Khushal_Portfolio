@@ -13,7 +13,7 @@ Open **`js/content.js`**. Everything you see on the site comes from there. Lines
 | You want to… | Edit in `js/content.js` |
 |---|---|
 | Change your bio, facts, email, socials | `PROFILE` |
-| Add or edit a research project | `RESEARCH` |
+| Add or edit a research project (`status`, `upcoming: true` for planned work) | `RESEARCH` |
 | Add a poster or figures to a project | put the image in `assets/research/`, then set `poster:` or `images:` |
 | Add or edit a film | `FILMS` (YouTube links play inside the site) |
 | Add event photos | put files in `assets/img/`, then add to `PHOTOS` |

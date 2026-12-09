@@ -12,20 +12,22 @@ export const PROFILE = {
   photo: 'assets/img/me',            // .webp + .jpg are both provided
   // Big statement under the hero. Wrap words in [[ ]] to turn them into a coloured chip.
   statement:
-    'I design [[aluminum nitride]] diodes in simulation, built to be fast enough for radio and tough enough for high power. Away from the lab I work behind a [[camera]], shooting and cutting films for the communities around me.',
+    'I design [[aluminum nitride]] devices, first diodes and now transistors, built to be fast enough for radio and tough enough for high power. Away from the lab I work behind a [[camera]], shooting and cutting films for the communities around me.',
   bio: [
-    'I’m an electrical engineering senior at Arizona State University and a TSMC FURI award recipient. In the Fu Research Group I research ultrawide-bandgap aluminum nitride Schottky diodes for radio-frequency use.',
-    'My work combines Silvaco TCAD device simulation with cleanroom training at the ASU NanoFab. Before that I interned in industrial acceptance testing at AKAI and in RF network operations at Vodafone.',
+    'I’m an electrical engineering senior at Arizona State University and a TSMC FURI award recipient. In the Fu Research Group I spent 2026 redesigning ultrawide-bandgap aluminum nitride Schottky diodes for radio frequencies. From January 2027 I’m taking the same material to transistors: AlN T-gate MESFETs.',
+    'My work combines Silvaco TCAD device simulation with cleanroom training at the ASU NanoFab. For Senior Design I’m building a precision log amplifier for semiconductor characterization. I’ve interned in industrial acceptance testing at AKAI, RF network operations at Vodafone and instrumentation at Anuraj Automation.',
     'Outside engineering I shoot and edit video for tech communities and campus events. That’s the other side of this site.',
   ],
   facts: [
     ['Based', 'Tempe, Arizona'],
-    ['Studying', 'B.S.E. Electrical Engineering, minor in Business · ASU, 2023 — 2027'],
-    ['Research', 'UWBG AlN RF Schottky diodes · Fu Research Group'],
-    ['Award', 'TSMC FURI cohort'],
-    ['Simulation', 'Silvaco TCAD · LTspice · MATLAB · Python'],
+    ['Studying', 'B.S.E. Electrical Engineering, minor in Business · ASU, 2023 — 2027 · GPA 3.67'],
+    ['Research', 'AlN T-gate MESFETs (2027) · AlN RF Schottky diodes (2026) · Fu Research Group'],
+    ['Honours', 'TSMC FURI cohort · Dean’s List'],
+    ['Published', 'Co-author, anti-chair-rocking device study · IJIRMF'],
+    ['Simulation', 'Silvaco TCAD (Victory Visual) · LTspice · MATLAB · Python'],
     ['Cleanroom', 'ASU NanoFab Class 100 · wet bench · DekTak · Filmetrics F20/F40 · Woollam VASE'],
-    ['Hardware', 'ESP32 · Arduino · SystemVerilog · AutoCAD'],
+    ['Hardware', 'KiCad · ESP32 · Arduino · SystemVerilog · Verilog · AutoCAD 2D/3D'],
+    ['Test bench', 'Oscilloscopes · DMMs · log & transimpedance amplifiers · op-amp stability'],
   ],
   socials: [
     { label: 'LinkedIn', short: 'in', url: 'https://linkedin.com/in/khushal-saini1' },
@@ -40,10 +42,83 @@ export const PROFILE = {
    Put images in assets/research/ (give the path without .webp/.jpg).  */
 export const RESEARCH = [
   {
+    id: 'aln-mesfet',
+    title: 'Ultrawide-Bandgap AlN T-Gate MESFETs for High-Frequency RF',
+    short: 'AlN T-Gate MESFETs',
+    year: 'Jan — May 2027',
+    status: 'Up next · starts Jan 2027',
+    upcoming: true,
+    tags: ['UWBG', 'AlN', 'MESFET', 'T-gate', 'E-beam lithography', 'RF'],
+    lab: 'Fu Research Group · ASU',
+    mentor: 'Dr. Houqiang Fu, Assistant Professor',
+    sponsor: 'FURI proposal · Spring 2027',
+    cover: 'assets/research/mesfet-cover',
+    coverCaption: 'Concept sketch of an AlN T-gate MESFET',
+    question:
+      'How can the design, cleanroom fabrication and testing of aluminum nitride T-gate MESFETs be tuned to minimize parasitic capacitance and maximize RF performance for single-chip circuits?',
+    summary:
+      'Microwave circuits for 6G (MMICs) need diodes and transistors on the same chip. My diode project covered the first half. AlN MOSFETs lose speed to the capacitance of their gate oxide, so this project builds a MESFET instead: a metal gate sits straight on the AlN channel, shaped like a T so it is both tiny and low-resistance.',
+    hypothesis:
+      'A T-gate MESFET on AlN removes the oxide capacitance of a MOSFET and lowers gate resistance, which should give higher cutoff frequencies and a better Johnson figure of merit than today’s GaN devices.',
+    statsTitle: 'Plan',
+    stats: [
+      { label: 'Weeks 1 — 4', value: 'Design + TCAD', note: 'T-gate head-to-foot sweeps in Silvaco' },
+      { label: 'Weeks 5 — 10', value: 'Fabrication', note: 'mesa, Ohmic contacts, e-beam T-gate at the NanoFab' },
+      { label: 'Weeks 11 — 14', value: 'RF + DC tests', note: 'S-parameters, breakdown and leakage at MTW' },
+      { label: 'Week 15', value: 'Write-up', note: 'poster for the FURI Symposium' },
+    ],
+    sections: [
+      {
+        h: 'Why a T-gate MESFET',
+        fig: 'assets/research/fig-tgate-mesfet',
+        figCaption: 'Concept cross-section: n-AlN channel on an AlN template, Ohmic source and drain, Schottky T-gate. Not to scale; the real sizes come out of Phase 1.',
+        points: [
+          'AlN has a ~6.2 eV bandgap, a high breakdown field and high thermal conductivity, so it can run hot and fast without bulky cooling.',
+          'AlN MOSFETs suffer from parasitic RF capacitance. A MESFET’s Schottky metal gate has no oxide at all.',
+          'A narrow gate foot keeps gate-to-channel capacitance low. A wide head on top keeps gate resistance low.',
+        ],
+      },
+      {
+        h: 'How it will run',
+        cols: [
+          {
+            k: 'Phase 1 · weeks 1 — 4', h: 'Design and simulation',
+            points: [
+              'Model the AlN substrate, the n-AlN channel and the Ohmic source and drain in Silvaco TCAD.',
+              'Sweep the T-gate head-to-foot ratio to balance parasitic capacitance against gate resistance.',
+              'Extract predicted breakdown voltage, cutoff frequency (fT) and maximum oscillation frequency (fmax) as fab targets.',
+            ],
+          },
+          {
+            k: 'Phase 2 · weeks 5 — 10', h: 'Fabrication at the ASU NanoFab',
+            points: [
+              'Clean AlN-on-sapphire (or bulk AlN) templates, then define the channel and isolate mesas with ICP etching.',
+              'Deposit the Ohmic source and drain metal.',
+              'Tune electron-beam lithography doses for the sub-micron gate foot, evaporate the Schottky gate metal and lift it off.',
+              'Inspect the T-gates under a scanning electron microscope.',
+            ],
+          },
+          {
+            k: 'Phase 3 · weeks 11 — 14', h: 'Testing at MacroTechnology Works',
+            points: [
+              'Extract S-parameters (S11, S21) with vector network analyzers on RF probe stations to find the cutoff frequencies.',
+              'Measure breakdown voltage and leakage current.',
+              'Compare against the TCAD models and GaN literature, and feed the gaps into the next design round.',
+            ],
+          },
+        ],
+      },
+    ],
+    nextTitle: 'Status',
+    next: 'Starts January 2027, with results and a poster at the FURI Symposium in May.',
+    thanks: 'Mentored by Dr. Houqiang Fu. Builds directly on my AlN Schottky diode work.',
+  },
+  {
     id: 'aln-rf',
     title: 'Ultrawide-Bandgap Aluminum Nitride Diodes for High-Frequency Radio',
     short: 'AlN RF Diodes',
-    year: 'Feb 2026 — Now',
+    year: 'Feb — Dec 2026',
+    status: 'Completed · Dec 2026',
     tags: ['UWBG', 'AlN', 'Schottky diodes', 'RF', 'Silvaco TCAD'],
     lab: 'Fu Research Group · ASU',
     mentor: 'Dr. Houqiang Fu, Assistant Professor',
@@ -53,11 +128,11 @@ export const RESEARCH = [
     question:
       'Can simulation-guided redesign turn an aluminum nitride (AlN) Schottky diode built for power electronics into one fast enough for radio-frequency use?',
     summary:
-      '5G/6G and satellite links need diodes that are both fast and high-power. AlN has a 6.2 eV bandgap and a 12–15 MV/cm critical field, but the lab’s AlN diode was designed for power switching and reaches only 0.42 GHz. I rebuilt it in Silvaco TCAD and redesigned it step by step for RF.',
+      '5G/6G and satellite links need diodes that are both fast and high-power. AlN has a 6.2 eV bandgap and a 12–15 MV/cm critical field, but the lab’s AlN diode was built for power switching and reaches only 0.42 GHz. I rebuilt it in Silvaco TCAD, redesigned the AlN layer and anode, then the whole epitaxial stack, taking it to 262 GHz in simulation.',
     stats: [
-      { label: 'Cutoff frequency', value: '0.42 → 42.7 GHz', note: '~100× the lab’s diode' },
-      { label: 'Junction capacitance', value: '2 pF → 2 fF', note: '~1000× smaller junction' },
-      { label: 'Breakdown', value: '≥ 38 V', note: 'no breakdown observed; ~2× the GaN SBD' },
+      { label: 'Forward cutoff frequency', value: '0.42 → 262 GHz', note: '+25% over our earlier V17a design' },
+      { label: 'Zero-bias cutoff frequency', value: '~1.0 THz', note: '~1.6× the published GaN SBD' },
+      { label: 'Breakdown', value: '≥ 40 V', note: 'no breakdown seen; ~2× the GaN SBD' },
       { label: 'fc × breakdown', value: '~3×', note: 'vs published GaN and GaAs RF diodes' },
     ],
     sections: [
@@ -67,7 +142,7 @@ export const RESEARCH = [
         figCaption: 'Breakdown field vs bandgap. AlN sits at the top of the curve.',
         points: [
           'UWBG materials have higher breakdown fields and lower leakage than Si, GaAs or GaN.',
-          'AlN has roughly 5× GaN’s Johnson figure of merit, the measure that trades speed against voltage.',
+          'AlN has roughly 5× GaN’s Johnson figure of merit (JFOM = V_BR × f_T), the measure that trades speed against voltage.',
         ],
       },
       {
@@ -75,29 +150,32 @@ export const RESEARCH = [
         points: [
           'Baseline: the lab’s AlN/AlGaN diode modelled in Silvaco TCAD on ASU’s Sol supercomputer.',
           'Calibration: matched to measured data, with resistance within ~25%.',
-          'Redesign: AlN thickness and doping, anode shape and size.',
-          'Evaluation: cutoff frequency from DC, AC and charge, plus a breakdown sweep.',
-          'Stress tests: donor activation, contacts and field plates.',
+          'Redesign: the AlN layer and anode first, then the epitaxial stack underneath.',
+          'Evaluation: cutoff frequency, fc = 1 / (2π Rs Cj0), from DC, AC and test structures, plus breakdown.',
+          'Physics: polarization charge and partial ionization of the Si dopants.',
         ],
       },
       {
-        h: 'Final device',
+        h: 'Final device (V25c)',
         fig: 'assets/research/fig-device-design',
-        figCaption: 'Cross-section and top view: 1.5 µm circular Ni/Au anode, ring cathode, 4.5 µm mesa.',
+        figCaption: 'V25c cross-section and top view: 1.5 µm circular Ni/Au anode, ring cathode, 4.5 µm mesa, 2 µm gap. Not to scale.',
         points: [
-          'A fully depleted 75 nm AlN layer acts as the capacitor’s dielectric, so the junction capacitance falls to about 2 fF.',
-          'A 1.5 µm circular anode keeps the junction area small.',
-          'An n⁺ AlGaN layer carries current sideways to a ring cathode.',
+          'A fully depleted 100 nm AlN layer acts as the capacitor’s dielectric, so the junction capacitance is about 1.6 fF.',
+          'A smooth 50 nm graded layer: its polarization charge supplies electrons where the Si dopants ionize poorly.',
+          'A 2 µm n⁺ Al₀.₇₈Ga₀.₂₂N layer carries current sideways to a ring cathode.',
         ],
       },
       {
         h: 'Results',
         fig: 'assets/research/fig-fc-steps',
-        figCaption: 'Forward cutoff frequency across seven design steps, from 0.42 GHz to 42.7 GHz (log scale).',
-        fig2: 'assets/research/fig-iv-impedance',
-        fig2Caption: '(a) I–V: no breakdown down to −37.8 V (19.5 pA). (b) Impedance: capacitive when off, ~1.6 kΩ when on.',
+        figCaption: 'Forward cutoff frequency of the lab’s diode, our earlier V17a design and the new stack, with a realistic model (log scale).',
+        fig2: 'assets/research/fig-grade-rs',
+        fig2Caption: '(a) Series resistance vs graded-layer thickness; without polarization charge it would be 297 Ω. (b) With the grade reversed, current at 10 V stays blocked until the Si doping outweighs the polarization charge.',
         points: [
-          'Forward cutoff frequency stays within ~3% and junction capacitance within ~5% at only 10% donor activation.',
+          'Zero-bias cutoff of 0.97 THz, about 1.6× the published GaN Schottky diode.',
+          'No breakdown seen down to 40 V, about 2× the GaN diode.',
+          'Key finding: at small anodes the graded layer limits series resistance, and its polarization charge cuts it by ~42%.',
+          'Fallback: a 2 µm anode still keeps ~89% of the forward cutoff frequency.',
         ],
       },
     ],
@@ -109,17 +187,18 @@ export const RESEARCH = [
       'Air bridge and probe pads',
       'HF removal of the SiO₂ underneath',
     ],
-    fabricationNote: 'The air bridge links the tiny anode to large probe pads while adding very little capacitance.',
+    fabricationNote: 'The air bridge links the 1.5 µm anode to large probe pads while adding very little capacitance.',
     benchmark: {
       head: ['Device', 'fc (0 V)', 'Breakdown', 'fc × V'],
       rows: [
         ['GaAs SBD [1]', '1.3 THz', '10 V', '13 THz·V'],
-        ['GaN SBD [2]', '0.59 THz', '18 V', '11 THz·V'],
-        ['This work: AlN (simulated)', '0.95 THz', '≥ 38 V', '≥ 36 THz·V'],
+        ['GaN SBD [1]', '0.59 THz', '18 V', '11 THz·V'],
+        ['This work: AlN (simulated)', '0.97 THz', '≥ 40 V', '≥ 39 THz·V'],
       ],
-      note: 'Zero-bias fc and breakdown of published RF diodes. This work is simulated and intrinsic; pads and transit time will lower measured fc.',
+      note: 'Zero-bias fc and breakdown of RF diodes from [1] (Micromachines 13, 1172, 2022). This work is simulated and intrinsic; pads and transit time will lower a measured fc.',
     },
-    next: 'Fabricate the device and measure I–V, C–V and RF performance.',
+    nextTitle: 'Conclusion',
+    next: 'This project wrapped in December 2026. It shows that a thin, fully depleted AlN layer and a 1.5 µm anode can reach ~1 THz at 0 V, with about 3× the fc × breakdown of published GaN and GaAs RF diodes. The next step for this device is to grow the new stack, then fabricate and measure it. My own next step is taking AlN to transistors: T-gate MESFETs.',
     thanks: 'Thanks to Dr. Houqiang Fu and PhD mentor Bingcheng Da for mentorship and measured device data, and to ASU Research Computing (Sol), Silvaco and FURI.',
     poster: 'assets/research/furi-poster',
     pdf: 'assets/research/saini-furi-poster.pdf',
@@ -130,6 +209,24 @@ export const RESEARCH = [
 
 /* ---------- PROJECTS ---------- */
 export const PROJECTS = [
+  {
+    id: 'lin-log',
+    title: 'Lin-Log Amplifier',
+    subtitle: 'Precision log amplifier for SSRM semiconductor characterization',
+    event: 'ASU ECE Senior Design · Team 41',
+    role: '2013 Log Amplifier Baseline sub-team',
+    mentor: 'Prof. Umberto Celano',
+    year: 'Aug 2026 — Now',
+    wide: true,
+    tags: ['KiCad', 'LTspice', 'Log amplifier', 'PCB layout', 'Analog'],
+    points: [
+      'Rebuilt the 2013 SSRM log amplifier (matched-BJT feedback, ± log paths, 1 kΩ – 1 GΩ range) in KiCad as the team’s baseline, swapping the obsolete MAT01 for the MAT14 and cross-checking every net against LTspice.',
+      'Simulated 10 kΩ – 1 GΩ sweeps in both polarities: a 330 ms time constant at 100 GΩ (vs 1.87 µs at 5 kΩ), no AC peaking and 1.29% log-uniformity error, the benchmark for the team’s faster redesign.',
+      'Co-designed the baseline PCB (~1 V/decade gain) with jumper options to test a grounded-base topology, and found alternates for backordered parts.',
+      'Planned the bench tests: current-limited power-up, stability checks, square-wave response through 10 MΩ – 1 GΩ inputs, and current sweeps against the ideal log transfer function.',
+    ],
+    images: [],
+  },
   {
     id: 'visionforce',
     title: 'VisionForce',
@@ -164,11 +261,13 @@ export const PROJECTS = [
 /* ---------- EXPERIENCE ---------- */
 export const EXPERIENCE = [
   { org: 'Fu Research Group, ASU', role: 'Undergraduate Researcher', year: 'Feb 2026 — Now',
-    note: 'Simulating and optimizing AlN Schottky diodes in Silvaco TCAD for RF; NanoFab cleanroom, wet bench and metrology training; planning the fabrication and RF test run. Sponsored by TSMC (FURI).' },
+    note: 'Redesigned AlN Schottky diodes for RF in Silvaco TCAD (Feb — Dec 2026), from 0.42 to 262 GHz in simulation; NanoFab cleanroom, wet bench and metrology training; FURI poster presenter. Next: AlN T-gate MESFETs, Jan — May 2027. Sponsored by TSMC (FURI).' },
   { org: 'AKAI · Adage Kanoo Analytical Industry', role: 'Electrical Engineering Intern', year: 'May — Jul 2026',
     note: 'Integrated factory acceptance testing, leak testing and root-cause analysis on gas chromatograph systems; 3D AutoCAD models for control systems; BOM and spec audits.' },
   { org: 'Vodafone', role: 'RF / Telecom Intern', year: 'Aug 2022',
     note: 'Shadowed engineers analyzing base station subsystem configurations, logging frequency allocation data and supporting network troubleshooting.' },
+  { org: 'Anuraj Automation', role: 'Instrumentation Intern', year: 'Jul 2022',
+    note: 'Calibrated 25 SMART pressure transmitters with HART communicators, logged trim and calibration data in standard reports, and reviewed PCB layouts for failure points.' },
 ];
 
 /* ---------- FILM SIDE ----------
