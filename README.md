@@ -68,5 +68,5 @@ Pushing to any branch other than `main` gives you a private **preview** link in 
 ## Credits
 
 - 3D: [three.js](https://threejs.org) (MIT), loaded from jsDelivr
-- Fonts: Instrument Serif, Geist, Geist Mono, Pixelify Sans (Google Fonts, open licence)
+- Fonts: Newsreader, Geist, Geist Mono, Pixelify Sans, Nanum Pen Script, VT323 (Google Fonts, open licence)
 - Sounds: synthesised in the browser with the Web Audio API

@@ -5,6 +5,7 @@ import { PROFILE, RESEARCH, PROJECTS, EXPERIENCE, ASSET_V } from './content.js';
 import { Sound } from './sound.js';
 import { Cursor } from './cursor.js';
 import { initFilm } from './film.js';
+import { ART } from './art.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -130,7 +131,7 @@ $('#facts').innerHTML = PROFILE.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><d
 $('#researchItems').innerHTML = RESEARCH.map((p, i) => `
   <article class="r-item reveal" data-rid="${p.id}">
     <figure class="r-media" data-cursor="open">
-      ${p.cover ? pic(p.cover, p.coverCaption || p.title) : '<span class="r-wafer-ph"></span>'}
+      ${p.coverArt ? ART[p.coverArt]() : p.cover ? pic(p.cover, p.coverCaption || p.title) : '<span class="r-wafer-ph"></span>'}
       ${p.coverCaption ? `<figcaption class="tag r-ph-note">${esc(p.coverCaption)}</figcaption>` : ''}
     </figure>
     <div class="r-body">
@@ -368,7 +369,7 @@ function openResearch(id) {
         <p class="rs-summary">${esc(p.summary)}</p>
         ${p.hypothesis ? `<p class="rs-q-label mono-sm">Hypothesis</p><p class="rs-summary">${esc(p.hypothesis)}</p>` : ''}
       </div>
-      <figure class="rs-cover">${pic(p.cover, p.coverCaption)}<figcaption>${esc(p.coverCaption)}</figcaption></figure>
+      <figure class="rs-cover${p.coverArt ? ' rs-cover--art' : ''}">${p.coverArt ? ART[p.coverArt]() : pic(p.cover, p.coverCaption)}<figcaption>${esc(p.coverCaption)}</figcaption></figure>
     </div>
     ${p.statsTitle ? `<p class="rs-q-label mono-sm rs-stats-title" ${D()}>${esc(p.statsTitle)}</p>` : ''}
     <dl class="rs-stats" ${D()}>${p.stats.map((st) => `<div><dt>${esc(st.label)}</dt><dd>${esc(st.value)}</dd><p>${esc(st.note)}</p></div>`).join('')}</dl>

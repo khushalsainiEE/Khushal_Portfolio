@@ -4,6 +4,13 @@ Changelog for the Khushal Saini portfolio site. Git commit messages should mirro
 
 ---
 
+## v1.8.0 — 2026-12-09 · Newsreader, pixel-art MESFET, wording
+- Serif font changed from Instrument Serif to Newsreader (statement, headings, research questions, hero name)
+- MESFET cover is now pixel art drawn in code (js/art.js) instead of the glowing image; no grid background
+- Statement: "…behind a camera, shooting photos and editing videos as a hobby"; About film line reworded; "communities" wording removed
+- About: capstone team is building the log amp; internship titles: Electrical Engineering Intern (AKAI), RF Intern (Vodafone), Instrumentation Engineer (Anuraj Automation)
+- MESFET sponsor: TSMC · FURI
+
 ## v1.7.1 — 2026-12-09 · fresh figures for everyone, QR code, fuller results
 - Images and the poster PDF now load with a version tag (`ASSET_V` in content.js), so browsers that cached the old figures for 30 days get the new ones straight away
 - Poster: the Fulton Forge QR code from the expo poster is back in the top-right corner (image and PDF)

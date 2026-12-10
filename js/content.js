@@ -7,7 +7,7 @@
 /* Bump this whenever an image or PDF is replaced under the same file name.
    The site tells browsers to keep assets for 30 days, so a new ?v= makes
    every visitor download the new copy. */
-export const ASSET_V = '1.7.1';
+export const ASSET_V = '1.7.2';
 
 export const PROFILE = {
   first: 'Khushal',
@@ -17,11 +17,11 @@ export const PROFILE = {
   photo: 'assets/img/me',            // .webp + .jpg are both provided
   // Big statement under the hero. Wrap words in [[ ]] to turn them into a coloured chip.
   statement:
-    'I design [[aluminum nitride]] devices, first diodes and now transistors, built to be fast enough for radio and tough enough for high power. Away from the lab I’m behind a [[camera]], shooting and editing films and videos as a hobby.',
+    'I design [[aluminum nitride]] devices, first diodes and now transistors, built to be fast enough for radio and tough enough for high power. Away from the lab I’m behind a [[camera]], shooting photos and editing videos as a hobby.',
   bio: [
     'I’m an electrical engineering senior at Arizona State University and a TSMC FURI award recipient. In the Fu Research Group I spent 2026 redesigning ultrawide-bandgap aluminum nitride Schottky diodes for radio frequencies. From January 2027 I’m taking the same material to transistors: AlN T-gate MESFETs.',
     'My work combines Silvaco TCAD device simulation with cleanroom training at the ASU NanoFab. For Senior Design, my capstone team is building a precision log amplifier for semiconductor characterization. I’ve worked as an electrical engineering intern at AKAI, an RF intern at Vodafone and an instrumentation engineer at Anuraj Automation.',
-    'Outside engineering, shooting and editing films and videos is my hobby. That’s the other side of this site.',
+    'Outside engineering, photography and video editing are my hobby. That’s the other side of this site.',
   ],
   facts: [
     ['Based', 'Tempe, Arizona'],
@@ -57,8 +57,8 @@ export const RESEARCH = [
     lab: 'Fu Research Group · ASU',
     mentor: 'Dr. Houqiang Fu, Assistant Professor',
     sponsor: 'TSMC · FURI',
-    cover: 'assets/research/mesfet-cover',
-    coverCaption: 'Concept sketch of an AlN T-gate MESFET',
+    coverArt: 'tgate-pixel',
+    coverCaption: 'Concept sketch, not to scale',
     question:
       'How can the design, cleanroom fabrication and testing of aluminum nitride T-gate MESFETs be tuned to minimize parasitic capacitance and maximize RF performance for single-chip circuits?',
     summary:

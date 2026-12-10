@@ -29,7 +29,7 @@
 
   --f-sans: 'Geist', 'Helvetica Neue', Arial, sans-serif;
   --f-mono: 'Geist Mono', ui-monospace, Menlo, monospace;
-  --f-serif: 'Instrument Serif', 'Times New Roman', serif;
+  --f-serif: 'Newsreader', 'Georgia', 'Times New Roman', serif;
   --f-pixel: 'Pixelify Sans', var(--f-mono);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -319,6 +319,9 @@ body.side-film .hint--slash kbd { background: #222; color: var(--snow); }
 .r-media picture { display: contents; }
 .r-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 40%; transition: transform 1.2s var(--ease-out); }
 .r-media .r-ph-note { z-index: 1; }
+.r-media .art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: transform 1.2s var(--ease-out); }
+.r-item:hover .r-media .art { transform: scale(1.03); }
+.rs-cover--art .art { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; }
 .r-item:hover .r-media img { transform: scale(1.03); }
 .r-media .r-wafer-ph {
   width: 70%; aspect-ratio: 1; border-radius: 50%;
