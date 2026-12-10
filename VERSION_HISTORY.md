@@ -4,6 +4,10 @@ Changelog for the Khushal Saini portfolio site. Git commit messages should mirro
 
 ---
 
+## v1.8.1 — 2026-12-09 · wafer colours without the white glare
+- Calmer reflections: lower environment/clearcoat reflection, slightly lower exposure, a darker silicon base
+- The rainbow layer now tints the surface (alpha-blended) instead of only adding light, with a little extra glow at grazing angles, so the colours stay visible from every angle and on first load
+
 ## v1.8.0 — 2026-12-09 · Newsreader, pixel-art MESFET, wording
 - Serif font changed from Instrument Serif to Newsreader (statement, headings, research questions, hero name)
 - MESFET cover is now pixel art drawn in code (js/art.js) instead of the glowing image; no grid background

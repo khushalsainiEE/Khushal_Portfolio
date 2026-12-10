@@ -36,8 +36,8 @@ function makeDieTextures() {
 
   // base: polished silicon gray
   const grd = b.createRadialGradient(TEX * 0.45, TEX * 0.42, 0, TEX / 2, TEX / 2, TEX * 0.6);
-  grd.addColorStop(0, '#d9dde4');
-  grd.addColorStop(1, '#a9afb9');
+  grd.addColorStop(0, '#c4c9d2');
+  grd.addColorStop(1, '#9298a3');
   b.fillStyle = grd;
   b.fillRect(0, 0, TEX, TEX);
   g.fillStyle = '#000';
@@ -153,13 +153,18 @@ const diffractionShader = {
       // two gratings (x / y) produce crossing rainbow bands
       float hueA = fract(gx * 1.6 + vUv.y * 0.35 + uTime * 0.015);
       float hueB = fract(gy * 1.6 + vUv.x * 0.35 - uTime * 0.012);
-      vec3 cA = hsv2rgb(vec3(hueA, 0.85, 1.0));
-      vec3 cB = hsv2rgb(vec3(hueB, 0.85, 1.0));
-      float bandA = pow(0.5 + 0.5 * sin(gx * 9.0 + uTime * 0.2), 3.0);
-      float bandB = pow(0.5 + 0.5 * sin(gy * 9.0 - uTime * 0.17), 3.0);
+      vec3 cA = hsv2rgb(vec3(hueA, 0.72, 1.0));
+      vec3 cB = hsv2rgb(vec3(hueB, 0.72, 1.0));
+      // a floor keeps some colour at every angle; the bands still sweep on top
+      float bandA = 0.3 + 0.7 * pow(0.5 + 0.5 * sin(gx * 9.0 + uTime * 0.2), 3.0);
+      float bandB = 0.3 + 0.7 * pow(0.5 + 0.5 * sin(gy * 9.0 - uTime * 0.17), 3.0);
       float fres = pow(1.0 - clamp(dot(vN, V), 0.0, 1.0), 1.2);
-      vec3 col = (cA * bandA + cB * bandB) * m * (0.45 + 1.1 * fres) * uStrength;
-      gl_FragColor = vec4(col, 1.0);
+      vec3 hue = (cA * bandA + cB * bandB) / max(bandA + bandB, 0.001);
+      // tint, don't add: alpha-blended colour stays visible even over a bright reflection
+      float a = clamp((bandA + bandB) * 0.5 * m * (0.8 + 0.7 * fres) * uStrength, 0.0, 0.85);
+      // plus a little added light at grazing angles, where the rainbow should glow
+      float glow = (bandA + bandB) * 0.5 * m * fres * uStrength * 0.55;
+      gl_FragColor = vec4(hue * (a + glow), a);   // premultiplied: tint + glow
     }`,
 };
 
@@ -174,7 +179,7 @@ export function createWafer(canvas, { onReady } = {}) {
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 0.98;
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -201,15 +206,15 @@ export function createWafer(canvas, { onReady } = {}) {
   const topMat = new THREE.MeshPhysicalMaterial({
     color: 0xffffff,
     map: tex.map,
-    metalness: 0.7,
-    roughness: 0.2,
+    metalness: 0.55,
+    roughness: 0.26,
     iridescence: 1,
     iridescenceIOR: 1.55,
     iridescenceThicknessRange: [180, 820],
     iridescenceThicknessMap: tex.thickness,
-    clearcoat: 1,
-    clearcoatRoughness: 0.06,
-    envMapIntensity: 1.4,
+    clearcoat: 0.55,
+    clearcoatRoughness: 0.12,
+    envMapIntensity: 0.85,
   });
   const top = new THREE.Mesh(topGeo, topMat);
   top.position.z = 0.002;
@@ -220,7 +225,9 @@ export function createWafer(canvas, { onReady } = {}) {
     ...diffractionShader,
     uniforms: THREE.UniformsUtils.clone(diffractionShader.uniforms),
     transparent: true,
-    blending: THREE.AdditiveBlending,
+    blending: THREE.CustomBlending,          // src·1 + dst·(1 − α)
+    blendSrc: THREE.OneFactor,
+    blendDst: THREE.OneMinusSrcAlphaFactor,
     depthWrite: false,
   });
   difMat.uniforms.uGrating.value = tex.grating;
@@ -304,7 +311,7 @@ export function createWafer(canvas, { onReady } = {}) {
       l.position.set(Math.cos(a) * 2.6, Math.sin(a * 1.3) * 1.8, 1.6 + Math.sin(a) * 0.6);
     });
     difMat.uniforms.uTime.value = t;
-    difMat.uniforms.uStrength.value = 0.85 + Math.min(1.2, Math.abs(spinV) * 0.25);
+    difMat.uniforms.uStrength.value = 0.95 + Math.min(1.0, Math.abs(spinV) * 0.25);
 
     renderer.render(scene, camera);
   }
