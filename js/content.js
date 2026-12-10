@@ -17,11 +17,11 @@ export const PROFILE = {
   photo: 'assets/img/me',            // .webp + .jpg are both provided
   // Big statement under the hero. Wrap words in [[ ]] to turn them into a coloured chip.
   statement:
-    'I design [[aluminum nitride]] devices, first diodes and now transistors, built to be fast enough for radio and tough enough for high power. Away from the lab I work behind a [[camera]], shooting and cutting films for the communities around me.',
+    'I design [[aluminum nitride]] devices, first diodes and now transistors, built to be fast enough for radio and tough enough for high power. Away from the lab I’m behind a [[camera]], shooting and editing films and videos as a hobby.',
   bio: [
     'I’m an electrical engineering senior at Arizona State University and a TSMC FURI award recipient. In the Fu Research Group I spent 2026 redesigning ultrawide-bandgap aluminum nitride Schottky diodes for radio frequencies. From January 2027 I’m taking the same material to transistors: AlN T-gate MESFETs.',
-    'My work combines Silvaco TCAD device simulation with cleanroom training at the ASU NanoFab. For Senior Design I’m building a precision log amplifier for semiconductor characterization. I’ve interned in industrial acceptance testing at AKAI, RF network operations at Vodafone and instrumentation at Anuraj Automation.',
-    'Outside engineering I shoot and edit video for tech communities and campus events. That’s the other side of this site.',
+    'My work combines Silvaco TCAD device simulation with cleanroom training at the ASU NanoFab. For Senior Design, my capstone team is building a precision log amplifier for semiconductor characterization. I’ve worked as an electrical engineering intern at AKAI, an RF intern at Vodafone and an instrumentation engineer at Anuraj Automation.',
+    'Outside engineering, shooting and editing films and videos is my hobby. That’s the other side of this site.',
   ],
   facts: [
     ['Based', 'Tempe, Arizona'],
@@ -56,7 +56,7 @@ export const RESEARCH = [
     tags: ['UWBG', 'AlN', 'MESFET', 'T-gate', 'E-beam lithography', 'RF'],
     lab: 'Fu Research Group · ASU',
     mentor: 'Dr. Houqiang Fu, Assistant Professor',
-    sponsor: 'FURI proposal · Spring 2027',
+    sponsor: 'TSMC · FURI',
     cover: 'assets/research/mesfet-cover',
     coverCaption: 'Concept sketch of an AlN T-gate MESFET',
     question:
@@ -280,9 +280,9 @@ export const EXPERIENCE = [
     note: 'Redesigned AlN Schottky diodes for RF in Silvaco TCAD (Feb — Dec 2026), from 0.42 to 262 GHz in simulation; NanoFab cleanroom, wet bench and metrology training; FURI poster presenter. Next: AlN T-gate MESFETs, Jan — May 2027. Sponsored by TSMC (FURI).' },
   { org: 'AKAI · Adage Kanoo Analytical Industry', role: 'Electrical Engineering Intern', year: 'May — Jul 2026',
     note: 'Integrated factory acceptance testing, leak testing and root-cause analysis on gas chromatograph systems; 3D AutoCAD models for control systems; BOM and spec audits.' },
-  { org: 'Vodafone', role: 'RF / Telecom Intern', year: 'Aug 2022',
+  { org: 'Vodafone', role: 'RF Intern', year: 'Aug 2022',
     note: 'Shadowed engineers analyzing base station subsystem configurations, logging frequency allocation data and supporting network troubleshooting.' },
-  { org: 'Anuraj Automation', role: 'Instrumentation Intern', year: 'Jul 2022',
+  { org: 'Anuraj Automation', role: 'Instrumentation Engineer', year: 'Jul 2022',
     note: 'Calibrated 25 SMART pressure transmitters with HART communicators, logged trim and calibration data in standard reports, and reviewed PCB layouts for failure points.' },
 ];
 
