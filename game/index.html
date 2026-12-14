@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit Runner</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0e101a; overflow: hidden; }
+  #wrap { position: fixed; inset: 0; display: grid; place-items: center; }
+  canvas { width: 100%; height: 100%; display: block; outline: none; image-rendering: pixelated; }
+  #load { position: fixed; inset: 0; display: grid; place-items: center; color: #ffd23f; font: 14px/1.4 monospace; letter-spacing: .1em; text-align: center; }
+  #bar { width: 40vw; max-width: 260px; height: 8px; margin: 12px auto 0; border: 2px solid #ffd23f; }
+  #fill { height: 100%; width: 0; background: #ffd23f; }
+  #touch { position: fixed; inset: 0; display: none; place-items: center; color: #fff; font: 13px/1.5 monospace; text-align: center; padding: 20px; background: #0e101a; }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="unity-canvas" tabindex="-1"></canvas></div>
+<div id="load"><div>LOADING CIRCUIT RUNNER<div id="bar"><div id="fill"></div></div></div></div>
+<div id="touch">Circuit Runner needs a keyboard.<br>Open this page on a computer to play.</div>
+<script>
+  // Phones and tablets have no keyboard: don't download the game there.
+  if (matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    document.getElementById('load').style.display = 'none';
+    document.getElementById('touch').style.display = 'grid';
+  } else {
+    const canvas = document.getElementById('unity-canvas');
+    const fill = document.getElementById('fill');
+    const s = document.createElement('script');
+    s.src = 'Build/WebGL.loader.js';
+    s.onload = () => createUnityInstance(canvas, {
+      dataUrl: 'Build/WebGL.data.unityweb',
+      frameworkUrl: 'Build/WebGL.framework.js.unityweb',
+      codeUrl: 'Build/WebGL.wasm.unityweb',
+      companyName: 'Khushal Saini', productName: 'Circuit Runner', productVersion: '0.6.0',
+      webglContextAttributes: { powerPreference: 'low-power', antialias: false, preserveDrawingBuffer: false }, // lighter on memory and battery
+      matchWebGLToCanvasSize: true,
+      devicePixelRatio: 1,             // pixel art: no need to render at retina resolution
+    }, (p) => { fill.style.width = (p * 100) + '%'; })
+      .then(() => { document.getElementById('load').remove(); canvas.focus(); })
+      .catch((e) => { document.getElementById('load').textContent = 'The game could not start: ' + e; });
+    document.body.appendChild(s);
+    addEventListener('pointerdown', () => canvas.focus());
+  }
+</script>
+</body>
+</html>

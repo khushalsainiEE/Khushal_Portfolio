@@ -4,6 +4,13 @@ Changelog for the Khushal Saini portfolio site. Git commit messages should mirro
 
 ---
 
+## v1.9.0 — 2026-12-13 · Circuit Runner tape (playable game)
+- New first tape in the VHS stack: **Circuit Runner**, a 2D pixel-art platformer made in Unity. Insert it and the game runs on the CRT; eject unloads it; ⤢ opens it full size in its own tab
+- The game (Unity WebGL build in `game/`, about 6.4 MB) downloads only when its tape goes in; phones and tablets get a "needs a keyboard" message instead of the download
+- Game build v0.6.0: adds a score (kills, parts, time bonus); WebGL memory capped (32 MB start, 16 MB growth steps, 256 MB max), low-power GPU and no anti-aliasing to keep RAM use down
+- `vercel.json`: pages under `/game/` may be framed by this site (SAMEORIGIN / frame-ancestors 'self'); everything else still can't be framed
+- New cover image `assets/img/film-circuit-runner*`; asset version tag bumped to 1.9.0
+
 ## v1.8.1 — 2026-12-09 · wafer colours without the white glare
 - Calmer reflections: lower environment/clearcoat reflection, slightly lower exposure, a darker silicon base
 - The rainbow layer now tints the surface (alpha-blended) instead of only adding light, with a little extra glow at grazing angles, so the colours stay visible from every angle and on first load

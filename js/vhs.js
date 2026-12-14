@@ -298,6 +298,7 @@ export function initVhs({ root, items, setThumb, ytId, openSheet, thumbFor }) {
   function mount(it) {
     paused = false;
     if (it.kindOf === 'photo') { yt = null; return mountPhoto(it); }
+    if (it.type === 'game') { yt = null; return mountGame(it); }
     const id = ytId(it.url);
     if (it.type === 'youtube' && id) {
       preload(it);                     // no-op if it's already loading
@@ -324,6 +325,7 @@ export function initVhs({ root, items, setThumb, ytId, openSheet, thumbFor }) {
       { transform: 'none', filter: 'none', opacity: 1 },
     ], { duration: T(460), easing: EASE_OUT });
     if (it.kindOf === 'photo') stopClock('■ STILL');   // the window's own title bar names it
+    else if (it.type === 'game') { stopClock('▶ GAME'); flashOsd('GAME ▶', it.title.toUpperCase()); }
     else if (yt) { startClock(); flashOsd('PLAY ▶', it.title.toUpperCase()); }
     else stopClock('↗ LINK');                          // plays on another site
   }
@@ -573,9 +575,11 @@ export function initVhs({ root, items, setThumb, ytId, openSheet, thumbFor }) {
       if (!loaded) { setLcd('NO TAPE'); setTimeout(() => !loaded && setLcd('--:--'), 1200); return; }
       if (paused || !content.innerHTML) { play(loaded.it); return; }
       if (loaded.it.kindOf === 'photo') { setLcd('■ STILL'); return; }
+      if (loaded.it.type === 'game') { focusGame(); return; }
       togglePlay();
     } else if (act === 'big') {
       if (!loaded) return;
+      if (loaded.it.type === 'game') { pause(); window.open(loaded.it.url, '_blank', 'noopener'); return; }
       pause();
       openSheet(loaded.it, screen);
     }
@@ -589,6 +593,18 @@ export function initVhs({ root, items, setThumb, ytId, openSheet, thumbFor }) {
     content.innerHTML = `<div class="tv-paused" style="background-image:url('${esc(thumbFor(loaded.it))}')"></div>`;
     stopClock('❚❚ PAUSE');
     flashOsd('PAUSE ❚❚', 'press ▶ to play here');
+  }
+
+  /* ---------- game tape: the Unity WebGL build plays on the CRT ----------
+     The game only downloads when its tape goes in, and is unloaded on eject. */
+  function mountGame(it) {
+    content.innerHTML = `<iframe class="tv-game" src="${esc(it.url)}" title="${esc(it.title)} (playable game)" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>`;
+    const frame = content.querySelector('iframe');
+    frame.addEventListener('load', focusGame);
+  }
+  function focusGame() {
+    const frame = content.querySelector('iframe.tv-game');
+    if (frame) { try { frame.focus(); frame.contentWindow.focus(); } catch (e) {} }
   }
 
   /* ---------- photo window ---------- */

@@ -7,7 +7,7 @@
 /* Bump this whenever an image or PDF is replaced under the same file name.
    The site tells browsers to keep assets for 30 days, so a new ?v= makes
    every visitor download the new copy. */
-export const ASSET_V = '1.7.2';
+export const ASSET_V = '1.9.0';
 
 export const PROFILE = {
   first: 'Khushal',
@@ -288,10 +288,14 @@ export const EXPERIENCE = [
 
 /* ---------- FILM SIDE ----------
    type 'youtube' plays inside the site. 'external' opens a new tab.
+   type 'game' plays a WebGL build (in /game) on the TV; "watch large" opens it in its own tab.
    vertical: true for Shorts / Reels.                              */
 export const SHOWREEL = { title: 'Showreel', year: '2025', type: 'youtube', url: 'https://youtu.be/YgXusYEIP94' };
 
 export const FILMS = [
+  { title: 'Circuit Runner', client: 'Personal', kind: 'Playable Game', year: '2026', type: 'game', url: 'game/index.html', vertical: false,
+    thumb: 'assets/img/film-circuit-runner-md.webp',
+    blurb: 'A 2D pixel-art speedrun platformer I made in Unity. Put the tape in and play it right on the TV.' },
   { title: 'Team DevLabs', client: 'DevLabs', kind: 'Org Film', year: '2024', type: 'youtube', url: 'https://youtu.be/YgXusYEIP94', vertical: false,
     blurb: 'A portrait of the people behind DevLabs — shot, directed and edited end to end.' },
   { title: 'DevSpace', client: 'DevLabs', kind: 'Event Coverage', year: '2024', type: 'youtube', url: 'https://youtube.com/shorts/ibNgZQlYSCM', vertical: true,
