@@ -4,6 +4,9 @@ Changelog for the Khushal Saini portfolio site. Git commit messages should mirro
 
 ---
 
+## v1.9.1 — 2026-12-13 · fix: game tape refused to connect
+- `cleanUrls` redirects `/game/index.html` to `/game`, which the `/game/(.*)` header rule did not cover, so the game page got `X-Frame-Options: DENY`. Rule is now `/game(.*)`; `game/index.html` has `<base href="/game/">` so its build files still load from `/game`
+
 ## v1.9.0 — 2026-12-13 · Circuit Runner tape (playable game)
 - New first tape in the VHS stack: **Circuit Runner**, a 2D pixel-art platformer made in Unity. Insert it and the game runs on the CRT; eject unloads it; ⤢ opens it full size in its own tab
 - The game (Unity WebGL build in `game/`, about 6.4 MB) downloads only when its tape goes in; phones and tablets get a "needs a keyboard" message instead of the download

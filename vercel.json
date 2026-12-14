@@ -36,7 +36,7 @@
       ]
     },
     {
-      "source": "/game/(.*)",
+      "source": "/game(.*)",
       "headers": [
         {
           "key": "X-Frame-Options",
